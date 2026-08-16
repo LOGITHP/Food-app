@@ -2,13 +2,12 @@ import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { UtensilsCrossed, Mail, Lock, User, Shield, AlertCircle } from 'lucide-react';
+import { UtensilsCrossed, Mail, Lock, User, AlertCircle } from 'lucide-react';
 
 export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('customer');
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const { register } = useContext(AuthContext);
@@ -19,13 +18,12 @@ export default function Register() {
     setError(null);
     setIsLoading(true);
     try {
-      const user = await register(name, email, password, role);
-      if (user.role === 'customer') navigate('/menu');
-      else if (user.role === 'staff') navigate('/waiter');
-      else if (user.role === 'admin') navigate('/kitchen');
-      else navigate('/menu');
+      const user = await register(name, email, password, 'customer');
+      navigate(user.role === 'customer' ? '/menu' : '/login');
     } catch (err) {
-      setError("Registration failed. Email might already exist.");
+      const detail = err.response?.data?.detail;
+      const msg = typeof detail === 'string' ? detail : (Array.isArray(detail) ? detail.map(d => d.msg).join(', ') : "Registration failed. Email might already exist.");
+      setError(msg);
     } finally {
       setIsLoading(false);
     }
@@ -44,7 +42,7 @@ export default function Register() {
             <UtensilsCrossed size={28} />
           </div>
           <h2 className="text-3xl font-black tracking-tight text-gray-900">FOODBUDDY</h2>
-          <p className="text-gray-500 text-xs font-semibold mt-1">Create an Account</p>
+          <p className="text-gray-500 text-xs font-semibold mt-1">Create a Customer Account</p>
         </div>
 
         {error && (
@@ -70,7 +68,7 @@ export default function Register() {
                 value={name} 
                 onChange={e => setName(e.target.value)} 
                 className="block w-full rounded-2xl border-gray-200 bg-gray-50 pl-10 pr-4 py-3 text-sm font-medium border focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none"
-                placeholder="Chef Alex / John Doe"
+                placeholder="John Doe"
                 required 
               />
             </div>
@@ -110,22 +108,9 @@ export default function Register() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Account Role</label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                <Shield size={16} />
-              </div>
-              <select 
-                value={role} 
-                onChange={e => setRole(e.target.value)} 
-                className="block w-full rounded-2xl border-gray-200 bg-gray-50 pl-10 pr-4 py-3 text-sm font-bold border focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none cursor-pointer"
-              >
-                <option value="customer">🍽️ Customer (Dine-in Order)</option>
-                <option value="staff">🤵 Staff / Waiter (Table Management)</option>
-                <option value="admin">👨‍🍳 Kitchen / Admin (KDS Display)</option>
-              </select>
-            </div>
+          <div className="bg-amber-50 border border-amber-100 rounded-2xl px-4 py-3 text-[11px] font-bold text-amber-700 flex items-start gap-2">
+            <span>🍽️</span>
+            <span>You are registering as a <span className="font-black">Customer</span>. Staff and Kitchen accounts are provisioned by an administrator.</span>
           </div>
 
           <button 

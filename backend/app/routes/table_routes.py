@@ -25,30 +25,20 @@ async def create_table(table: TableCreate):
 
 @router.put("/{table_id}/status", response_model=TableResponse)
 async def update_table_status(table_id: str, status_update: TableUpdateStatus):
-    # Find table by _id or table_number
-    table = await db.tables.find_one({"_id": table_id})
-    target_query = {"_id": table_id}
-    
-    if not table:
-        table = await db.tables.find_one({"table_number": table_id})
-        if table:
-            target_query = {"table_number": table_id}
-        else:
-            try:
-                obj_id = ObjectId(table_id)
-                table = await db.tables.find_one({"_id": obj_id})
-                if table:
-                    target_query = {"_id": str(obj_id)}
-            except Exception:
-                pass
-                
+    target_query = {"table_number": table_id}
+    table = await db.tables.find_one(target_query)
+
+    if not table and ObjectId.is_valid(table_id):
+        target_query = {"_id": ObjectId(table_id)}
+        table = await db.tables.find_one(target_query)
+
     if not table:
         raise HTTPException(status_code=404, detail="Table not found")
-        
+
     await db.tables.update_one(
         target_query,
         {"$set": {"status": status_update.status}}
     )
-        
+
     updated_table = await db.tables.find_one(target_query)
     return str_objectid(updated_table)

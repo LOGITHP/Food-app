@@ -1,16 +1,26 @@
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { UtensilsCrossed, Mail, Lock, AlertCircle, Sparkles, UserCheck } from 'lucide-react';
+
+const ROLE_HOME = {
+  customer: '/menu',
+  staff: '/waiter',
+  admin: '/kitchen',
+};
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const { login } = useContext(AuthContext);
+  const { login, user } = useContext(AuthContext);
   const navigate = useNavigate();
+
+  if (user && ROLE_HOME[user.role]) {
+    return <Navigate to={ROLE_HOME[user.role]} replace />;
+  }
 
   const handleLoginSubmit = async (e, customEmail = null, customPass = null) => {
     if (e) e.preventDefault();
@@ -20,13 +30,15 @@ export default function Login() {
     setError(null);
     setIsLoading(true);
     try {
-      const user = await login(loginEmail, loginPass);
-      if (user.role === 'customer') navigate('/menu');
-      else if (user.role === 'staff') navigate('/waiter');
-      else if (user.role === 'admin') navigate('/kitchen');
+      const u = await login(loginEmail, loginPass);
+      if (u.role === 'customer') navigate('/menu');
+      else if (u.role === 'staff') navigate('/waiter');
+      else if (u.role === 'admin') navigate('/kitchen');
       else navigate('/menu');
     } catch (err) {
-      setError("Invalid email or password. Please try again or use Quick Demo Login.");
+      const detail = err.response?.data?.detail;
+      const msg = typeof detail === 'string' ? detail : (Array.isArray(detail) ? detail.map(d => d.msg).join(', ') : "Invalid email or password. Please try again or use Quick Demo Login.");
+      setError(msg);
     } finally {
       setIsLoading(false);
     }
@@ -50,7 +62,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 via-gray-50 to-orange-50 p-4">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
@@ -66,7 +78,7 @@ export default function Login() {
         </div>
 
         {error && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="mb-6 p-4 bg-rose-50 text-rose-600 rounded-2xl flex items-center gap-3 text-xs font-bold border border-rose-100"
@@ -83,13 +95,13 @@ export default function Login() {
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
                 <Mail size={16} />
               </div>
-              <input 
-                type="email" 
-                value={email} 
-                onChange={e => setEmail(e.target.value)} 
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
                 className="block w-full rounded-2xl border-gray-200 bg-gray-50 pl-10 pr-4 py-3 text-sm font-medium border focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none"
                 placeholder="you@foodbuddy.com"
-                required 
+                required
               />
             </div>
           </div>
@@ -100,19 +112,19 @@ export default function Login() {
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
                 <Lock size={16} />
               </div>
-              <input 
-                type="password" 
-                value={password} 
-                onChange={e => setPassword(e.target.value)} 
+              <input
+                type="password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
                 className="block w-full rounded-2xl border-gray-200 bg-gray-50 pl-10 pr-4 py-3 text-sm font-medium border focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none"
                 placeholder="••••••••"
-                required 
+                required
               />
             </div>
           </div>
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={isLoading}
             className="w-full bg-red-600 hover:bg-red-700 active:scale-98 disabled:opacity-70 text-white py-3.5 rounded-2xl font-bold transition-all shadow-lg shadow-red-600/20 flex justify-center items-center gap-2 text-sm"
           >

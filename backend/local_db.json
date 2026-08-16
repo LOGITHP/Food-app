@@ -1,5 +1,54 @@
 {
-  "users": [],
+  "users": [
+    {
+      "name": "Customer Demo",
+      "email": "customer@foodbuddy.com",
+      "role": "customer",
+      "hashed_password": "$2b$12$pCkXPkgXfgZnYGZQNzeT3.ETiVVjqdTQ2XfPATnoVFjYSPS2QUBlC",
+      "created_at": "2026-08-16T09:00:00.000000",
+      "_id": "6a8080c5e73fba23d95d34e1"
+    },
+    {
+      "name": "Staff Waiter",
+      "email": "waiter@foodbuddy.com",
+      "role": "staff",
+      "hashed_password": "$2b$12$vgMCwuGdPRDikNAFKs7LceNCBkj6sMU56Wp0.r7I5keOj0JE7WuiO",
+      "created_at": "2026-08-16T09:00:00.000000",
+      "_id": "6a8080c5e73fba23d95d34e2"
+    },
+    {
+      "name": "Kitchen Admin",
+      "email": "admin@foodbuddy.com",
+      "role": "admin",
+      "hashed_password": "$2b$12$U.MlqbkVg1aFHD168OaFdOKKMaUZc1JpIs2ZYQOrNSBv7B.niKlCi",
+      "created_at": "2026-08-16T09:00:00.000000",
+      "_id": "6a8080c5e73fba23d95d34e3"
+    },
+    {
+      "name": "Logithp",
+      "email": "logithp5736@gmail.com",
+      "role": "customer",
+      "hashed_password": "$2b$12$Vh20VeNsY4T4hj5vH/4e4u0oE/zTzJcBZVeHFjzPf82I.ia5kd6.a",
+      "created_at": "2026-08-16T04:32:45.069309",
+      "_id": "6a813d6d6a2082a1220485bc"
+    },
+    {
+      "name": "Logithp",
+      "email": "kk@gmail.com",
+      "role": "customer",
+      "hashed_password": "$2b$12$slwfwVKXNCf1RRwR9xh0BuxgKBwLCX3rMY1W8U7aCrPKwHZoNXfCi",
+      "created_at": "2026-08-16T04:33:03.857104",
+      "_id": "6a813d7f6a2082a1220485bd"
+    },
+    {
+      "name": "kk",
+      "email": "logi5736@gmail.com",
+      "role": "customer",
+      "hashed_password": "$2b$12$exk65gDyH7kwP75Ip/ZDuu55l1gEfUCaCp8R6F15uJmECYt6FjlDm",
+      "created_at": "2026-08-16T04:34:15.239542",
+      "_id": "6a813dc76a2082a1220485be"
+    }
+  ],
   "menu_items": [
     {
       "name": "Crispy Paneer Tikka",
@@ -119,18 +168,67 @@
       "_id": "6a8080c5e73fba23d95d3505"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "table_id": "T1",
+      "items": [
+        {
+          "item_id": "6a8080c5e73fba23d95d34fa",
+          "name": "Chicken Malai Tikka",
+          "quantity": 1,
+          "price": 340.0
+        },
+        {
+          "item_id": "6a8080c5e73fba23d95d34f9",
+          "name": "Crispy Paneer Tikka",
+          "quantity": 1,
+          "price": 280.0
+        }
+      ],
+      "subtotal": 620.0,
+      "tax": 31.0,
+      "total": 651.0,
+      "order_code": "#1GJJFY",
+      "status": "served",
+      "created_at": "2026-08-16T05:00:42.099669",
+      "_id": "6a8143fa9ff3052e59d53fcb"
+    },
+    {
+      "table_id": "T1",
+      "items": [
+        {
+          "item_id": "6a8080c5e73fba23d95d34fb",
+          "name": "Truffle Parmesan Fries",
+          "quantity": 1,
+          "price": 190.0
+        },
+        {
+          "item_id": "6a8080c5e73fba23d95d34fa",
+          "name": "Chicken Malai Tikka",
+          "quantity": 1,
+          "price": 340.0
+        }
+      ],
+      "subtotal": 530.0,
+      "tax": 27.0,
+      "total": 557.0,
+      "order_code": "#0AVF7X",
+      "status": "served",
+      "created_at": "2026-08-16T05:01:42.990473",
+      "_id": "6a8144369ff3052e59d53fcc"
+    }
+  ],
   "tables": [
     {
       "table_number": "T1",
-      "status": "open",
-      "current_order_id": null,
+      "status": "seated",
+      "current_order_id": "6a8144369ff3052e59d53fcc",
       "seated_at": null,
       "_id": "6a8080c5e73fba23d95d34ef"
     },
     {
       "table_number": "T2",
-      "status": "open",
+      "status": "cleaned",
       "current_order_id": null,
       "seated_at": null,
       "_id": "6a8080c5e73fba23d95d34f0"
@@ -190,7 +288,46 @@
       "current_order_id": null,
       "seated_at": null,
       "_id": "6a8080c5e73fba23d95d34f8"
+    },
+    {
+      "table_number": "T11",
+      "status": "open",
+      "_id": "6a8144f09ff3052e59d53fd1"
+    },
+    {
+      "table_number": "T12",
+      "status": "open",
+      "_id": "6a8144f99ff3052e59d53fd2"
     }
   ],
-  "service_requests": []
+  "service_requests": [
+    {
+      "table_number": "T1",
+      "type": "waiter",
+      "status": "resolved",
+      "timestamp": "2026-08-16T05:03:56.496057",
+      "_id": "6a8144bc9ff3052e59d53fcd"
+    },
+    {
+      "table_number": "T1",
+      "type": "bill",
+      "status": "resolved",
+      "timestamp": "2026-08-16T05:04:13.595896",
+      "_id": "6a8144cd9ff3052e59d53fce"
+    },
+    {
+      "table_number": "T1",
+      "type": "water",
+      "status": "resolved",
+      "timestamp": "2026-08-16T05:04:22.755260",
+      "_id": "6a8144d69ff3052e59d53fcf"
+    },
+    {
+      "table_number": "T1",
+      "type": "condiments",
+      "status": "resolved",
+      "timestamp": "2026-08-16T05:04:30.289895",
+      "_id": "6a8144de9ff3052e59d53fd0"
+    }
+  ]
 }

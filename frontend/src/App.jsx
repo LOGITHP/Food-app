@@ -4,9 +4,11 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import AccessDenied from './pages/AccessDenied';
 import CustomerMenu from './pages/CustomerMenu';
 import WaiterDashboard from './pages/WaiterDashboard';
 import KitchenKDS from './pages/KitchenKDS';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
   return (
@@ -18,13 +20,37 @@ function App() {
               <Route path="/" element={<Navigate to="/menu" replace />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
-              
-              {/* Customer Routes */}
-              <Route path="/menu" element={<CustomerMenu />} />
-              
-              {/* Staff Routes */}
-              <Route path="/waiter" element={<WaiterDashboard />} />
-              <Route path="/kitchen" element={<KitchenKDS />} />
+              <Route path="/denied" element={<AccessDenied />} />
+
+              {/* Customer-only route */}
+              <Route
+                path="/menu"
+                element={
+                  <ProtectedRoute allowedRoles={['customer']}>
+                    <CustomerMenu />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Staff-only route */}
+              <Route
+                path="/waiter"
+                element={
+                  <ProtectedRoute allowedRoles={['staff']}>
+                    <WaiterDashboard />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Admin/Kitchen-only route */}
+              <Route
+                path="/kitchen"
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <KitchenKDS />
+                  </ProtectedRoute>
+                }
+              />
 
               {/* Fallback */}
               <Route path="*" element={<Navigate to="/menu" replace />} />

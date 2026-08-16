@@ -25,23 +25,32 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-    const formData = new FormData();
-    formData.append('username', email);
-    formData.append('password', password);
-    const response = await axiosClient.post('/auth/login', formData, {
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+    const cleanEmail = email.trim().toLowerCase();
+    const params = new URLSearchParams();
+    params.append('username', cleanEmail);
+    params.append('password', password);
+
+    const response = await axiosClient.post('/auth/login', params, {
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
     });
-    localStorage.setItem('token', response.data.access_token);
-    
-    // Fetch user details
-    const userResponse = await axiosClient.get('/auth/me');
+    const token = response.data.access_token;
+    localStorage.setItem('token', token);
+
+    // Fetch user details immediately with explicit token header
+    const userResponse = await axiosClient.get('/auth/me', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
     setUser(userResponse.data);
     return userResponse.data;
   };
 
   const register = async (name, email, password, role) => {
-    await axiosClient.post('/auth/register', { name, email, password, role });
-    return login(email, password);
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanName = name.trim();
+    await axiosClient.post('/auth/register', { name: cleanName, email: cleanEmail, password, role });
+    return login(cleanEmail, password);
   };
 
   const logout = () => {

@@ -8,6 +8,10 @@ export default function Navbar({ currentTable, onTableChange }) {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const homeLink = user?.role === 'staff' ? '/waiter'
+    : user?.role === 'admin' ? '/kitchen'
+    : '/menu';
+
   const handleLogout = () => {
     logout();
     navigate('/login');
@@ -18,7 +22,7 @@ export default function Navbar({ currentTable, onTableChange }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo */}
-          <Link to="/menu" className="flex items-center space-x-2.5 group">
+          <Link to={homeLink} className="flex items-center space-x-2.5 group">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-red-500/20 group-hover:scale-105 transition-transform">
               <UtensilsCrossed size={20} />
             </div>
@@ -34,41 +38,47 @@ export default function Navbar({ currentTable, onTableChange }) {
 
           {/* Navigation Links */}
           <nav className="flex items-center space-x-1 sm:space-x-2">
-            <Link
-              to="/menu"
-              className={`flex items-center px-3 py-1.5 rounded-xl text-sm font-medium transition-all ${
-                location.pathname === '/menu'
-                  ? 'bg-red-50 text-red-600 font-semibold shadow-xs'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
-            >
-              <UtensilsCrossed size={16} className="mr-1.5 sm:inline hidden" />
-              Menu
-            </Link>
+            {user?.role === 'customer' && (
+              <Link
+                to="/menu"
+                className={`flex items-center px-3 py-1.5 rounded-xl text-sm font-medium transition-all ${
+                  location.pathname === '/menu'
+                    ? 'bg-red-50 text-red-600 font-semibold shadow-xs'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                }`}
+              >
+                <UtensilsCrossed size={16} className="mr-1.5 sm:inline hidden" />
+                Menu
+              </Link>
+            )}
 
-            <Link
-              to="/waiter"
-              className={`flex items-center px-3 py-1.5 rounded-xl text-sm font-medium transition-all ${
-                location.pathname === '/waiter'
-                  ? 'bg-blue-50 text-blue-600 font-semibold shadow-xs'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
-            >
-              <LayoutGrid size={16} className="mr-1.5 sm:inline hidden" />
-              Waiter Floor
-            </Link>
+            {user?.role === 'staff' && (
+              <Link
+                to="/waiter"
+                className={`flex items-center px-3 py-1.5 rounded-xl text-sm font-medium transition-all ${
+                  location.pathname === '/waiter'
+                    ? 'bg-blue-50 text-blue-600 font-semibold shadow-xs'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                }`}
+              >
+                <LayoutGrid size={16} className="mr-1.5 sm:inline hidden" />
+                Waiter Floor
+              </Link>
+            )}
 
-            <Link
-              to="/kitchen"
-              className={`flex items-center px-3 py-1.5 rounded-xl text-sm font-medium transition-all ${
-                location.pathname === '/kitchen'
-                  ? 'bg-amber-50 text-amber-700 font-semibold shadow-xs'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
-            >
-              <ChefHat size={16} className="mr-1.5 sm:inline hidden" />
-              Kitchen KDS
-            </Link>
+            {user?.role === 'admin' && (
+              <Link
+                to="/kitchen"
+                className={`flex items-center px-3 py-1.5 rounded-xl text-sm font-medium transition-all ${
+                  location.pathname === '/kitchen'
+                    ? 'bg-amber-50 text-amber-700 font-semibold shadow-xs'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                }`}
+              >
+                <ChefHat size={16} className="mr-1.5 sm:inline hidden" />
+                Kitchen KDS
+              </Link>
+            )}
           </nav>
 
           {/* Right Action: Table Selector & User info / Logout */}

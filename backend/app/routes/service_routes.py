@@ -35,35 +35,27 @@ async def get_service_requests(status: str = Query("pending")):
 
 @router.put("/{request_id}/resolve", response_model=ServiceRequestResponse)
 async def resolve_service_request(request_id: str):
-    req = await db.service_requests.find_one({"_id": request_id})
-    target_id = request_id
-    if not req:
-        try:
-            target_id = ObjectId(request_id)
-            req = await db.service_requests.find_one({"_id": target_id})
-        except Exception:
-            pass
+    target_id = ObjectId(request_id) if ObjectId.is_valid(request_id) else request_id
+    req = await db.service_requests.find_one({"_id": target_id})
 
     if not req:
         raise HTTPException(status_code=404, detail="Request not found")
-        
+
     await db.service_requests.update_one(
-        {"_id": str(target_id)},
+        {"_id": target_id},
         {"$set": {"status": "resolved"}}
     )
-    
-    # Check if there are other pending requests for this table
+
     pending_for_table = await db.service_requests.find({
         "table_number": req["table_number"],
         "status": "pending"
     }).to_list(1)
-    
+
     if not pending_for_table:
-        # Reset table from help_needed to seated or open
         await db.tables.update_one(
             {"table_number": req["table_number"], "status": "help_needed"},
             {"$set": {"status": "seated"}}
         )
-    
-    updated_req = await db.service_requests.find_one({"_id": str(target_id)})
+
+    updated_req = await db.service_requests.find_one({"_id": target_id})
     return str_objectid(updated_req)
