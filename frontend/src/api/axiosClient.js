@@ -1,9 +1,13 @@
 import axios from 'axios';
 
-const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+let envURL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+// Normalize baseURL
+if (!envURL.endsWith('/api') && !envURL.includes('/api/')) {
+  envURL = envURL.replace(/\/+$/, '') + '/api';
+}
 
 const axiosClient = axios.create({
-  baseURL,
+  baseURL: envURL,
   headers: {
     'Content-Type': 'application/json',
   },

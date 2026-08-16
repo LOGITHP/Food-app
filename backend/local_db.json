@@ -1,0 +1,196 @@
+{
+  "users": [],
+  "menu_items": [
+    {
+      "name": "Crispy Paneer Tikka",
+      "category": "Starters",
+      "price": 280.0,
+      "image_url": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d34f9"
+    },
+    {
+      "name": "Chicken Malai Tikka",
+      "category": "Starters",
+      "price": 340.0,
+      "image_url": "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=600&q=80",
+      "is_veg": false,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d34fa"
+    },
+    {
+      "name": "Truffle Parmesan Fries",
+      "category": "Starters",
+      "price": 190.0,
+      "image_url": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d34fb"
+    },
+    {
+      "name": "Artisan Margherita Pizza",
+      "category": "Pizzas & Burgers",
+      "price": 420.0,
+      "image_url": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d34fc"
+    },
+    {
+      "name": "Smoky BBQ Chicken Burger",
+      "category": "Pizzas & Burgers",
+      "price": 380.0,
+      "image_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+      "is_veg": false,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d34fd"
+    },
+    {
+      "name": "Classic Veggie Smash Burger",
+      "category": "Pizzas & Burgers",
+      "price": 290.0,
+      "image_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d34fe"
+    },
+    {
+      "name": "Creamy Butter Chicken",
+      "category": "Main Course",
+      "price": 460.0,
+      "image_url": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80",
+      "is_veg": false,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d34ff"
+    },
+    {
+      "name": "Dal Makhani Royale",
+      "category": "Main Course",
+      "price": 360.0,
+      "image_url": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d3500"
+    },
+    {
+      "name": "Penne Alfredo with Garlic Toast",
+      "category": "Main Course",
+      "price": 390.0,
+      "image_url": "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d3501"
+    },
+    {
+      "name": "Warm Molten Choco Lava Cake",
+      "category": "Desserts",
+      "price": 240.0,
+      "image_url": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d3502"
+    },
+    {
+      "name": "Gulab Jamun with Rabri",
+      "category": "Desserts",
+      "price": 180.0,
+      "image_url": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d3503"
+    },
+    {
+      "name": "Fresh Mint Mojito",
+      "category": "Beverages",
+      "price": 160.0,
+      "image_url": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d3504"
+    },
+    {
+      "name": "Iced Caramel Macchiato",
+      "category": "Beverages",
+      "price": 210.0,
+      "image_url": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80",
+      "is_veg": true,
+      "is_available": true,
+      "_id": "6a8080c5e73fba23d95d3505"
+    }
+  ],
+  "orders": [],
+  "tables": [
+    {
+      "table_number": "T1",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34ef"
+    },
+    {
+      "table_number": "T2",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f0"
+    },
+    {
+      "table_number": "T3",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f1"
+    },
+    {
+      "table_number": "T4",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f2"
+    },
+    {
+      "table_number": "T5",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f3"
+    },
+    {
+      "table_number": "T6",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f4"
+    },
+    {
+      "table_number": "T7",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f5"
+    },
+    {
+      "table_number": "T8",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f6"
+    },
+    {
+      "table_number": "T9",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f7"
+    },
+    {
+      "table_number": "T10",
+      "status": "open",
+      "current_order_id": null,
+      "seated_at": null,
+      "_id": "6a8080c5e73fba23d95d34f8"
+    }
+  ],
+  "service_requests": []
+}

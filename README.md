@@ -1,15 +1,20 @@
-# TableNet - Restaurant POS & Online Ordering System
+# 🍔 FOODBUDDY - Smart Restaurant POS & Dine-in Ordering System
 
-Welcome to **TableNet**, a modern, full-stack Restaurant Dine-in & Online Food Ordering Application inspired by high-end POS (Point of Sale) and KDS (Kitchen Display) systems.
+Welcome to **FOODBUDDY**, a modern, full-stack Restaurant Dine-in & Online Food Ordering Application inspired by high-end POS (Point of Sale) and KDS (Kitchen Display) systems.
+
+---
 
 ## 🚀 Features
 
-- **Authentication & Roles**: Secure JWT-based authentication. Roles include Customer, Staff/Waiter, and Admin/Kitchen.
-- **Customer Dashboard**: View menus, add items to a cart, place orders, and check out.
-- **Staff / Waiter Dashboard**: Manage dine-in tables, view table statuses (available, occupied), and manage orders for specific tables.
-- **Kitchen Display System (KDS)**: Real-time order tracking, updating order status (pending, preparing, ready, served).
-- **Service Requests**: Customers can ping waiters for assistance directly from their table.
-- **Zero-Config Database**: Uses a local JSON-backed mock database to run instantly without needing Docker or a MongoDB installation!
+- **🍔 Customer Dine-In Menu & Cart**: Browse curated dishes, filter by category (Starters, Main Course, Pizzas & Burgers, Desserts, Beverages), toggle Veg/Non-Veg, customize items, view interactive cart drawer with tax calculation, and place orders directly to the kitchen.
+- **🛎️ Live Waiter Assistance Calls**: Customers can ring the waiter from their table for service, water, condiments, or the bill with instant feedback.
+- **🤵 Staff & Waiter Floor Management**: Live floor view of tables (T1-T10) with real-time status indicators (Available, Occupied, Waiting Food, Needs Help, Cleaned). Click any table to inspect active orders and update table status.
+- **👨‍🍳 Kitchen Display System (KDS)**: 3-column real-time order lifecycle manager: **New Orders** $\rightarrow$ **Preparing** $\rightarrow$ **Ready for Pickup** $\rightarrow$ **Served/Completed**.
+- **🔐 Role-Based Authentication**: Secure JWT-based authentication for Customers, Staff/Waiters, and Kitchen/Admins, with single-click demo logins.
+- **📦 Zero-Config & Auto-Seeding Database**: Automatically seeds restaurant tables, menu items, and test users on first launch.
+- **🐳 100% Docker & Docker-Compose Ready**: Spin up the entire full-stack application (FastAPI backend, React frontend, MongoDB) with a single command.
+
+---
 
 ## 🛠️ Technology Stack
 
@@ -18,14 +23,64 @@ Welcome to **TableNet**, a modern, full-stack Restaurant Dine-in & Online Food O
 - **Styling:** Tailwind CSS v3
 - **Animations:** Framer Motion
 - **Icons:** Lucide React
-- **Routing:** React Router v6
+- **Routing:** React Router v7
 - **HTTP Client:** Axios
 
 **Backend:**
 - **Framework:** FastAPI (Python 3.11+)
 - **Validation:** Pydantic v2
-- **Authentication:** JWT (JSON Web Tokens) with OAuth2 password bearer & bcrypt hashing
-- **Database:** Local JSON-backed MockDB (Zero-setup architecture to bypass MongoDB requirements)
+- **Authentication:** JWT (JSON Web Tokens) with OAuth2 password bearer & bcrypt
+- **Database:** Local JSON-backed MockDB with MongoDB motor compatibility and auto-seeding
+
+---
+
+## 🐳 Quick Start with Docker
+
+Run the entire application in containers:
+
+```bash
+docker compose up --build
+```
+
+- **Frontend Application:** [http://localhost:5173](http://localhost:5173)
+- **Backend API & Swagger Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
+- **MongoDB:** `mongodb://localhost:27017`
+
+---
+
+## 🏃‍♂️ Running Locally (Without Docker)
+
+### 1. Start the Backend
+```bash
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+### 2. Start the Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+---
+
+## 👥 Default Demo Accounts
+
+You can log in instantly using the demo buttons on the login page:
+
+| Role | Email | Password | Destination |
+| :--- | :--- | :--- | :--- |
+| **🍽️ Customer** | `customer@foodbuddy.com` | `password123` | `/menu` |
+| **🤵 Waiter / Staff** | `waiter@foodbuddy.com` | `password123` | `/waiter` |
+| **👨‍🍳 Kitchen / Admin** | `admin@foodbuddy.com` | `password123` | `/kitchen` |
+
+---
 
 ## 📁 Project Structure
 
@@ -34,72 +89,27 @@ Food_App/
 │
 ├── backend/                  # FastAPI Backend Application
 │   ├── app/                  
-│   │   ├── config.py         # App configurations and secrets
-│   │   ├── database.py       # JSON mock database implementation 
+│   │   ├── config.py         # App configurations (database: foodbuddy)
+│   │   ├── database.py       # JSON mock database & auto-seeder
 │   │   ├── main.py           # FastAPI entry point & CORS configuration
 │   │   ├── models/           # Pydantic schemas (user, menu, order, table)
-│   │   ├── routes/           # API Endpoints (auth, menu, orders, tables)
+│   │   ├── routes/           # API Endpoints (auth, menu, orders, tables, services)
 │   │   └── security.py       # JWT hashing and validation logic
-│   └── requirements.txt      # Python dependencies
+│   ├── requirements.txt      # Python dependencies (with bcrypt pin)
+│   └── Dockerfile            # Backend Docker image
 │
-└── frontend/                 # React.js Frontend Application
-    ├── src/
-    │   ├── components/       # Reusable UI components (Navbar, Button)
-    │   ├── context/          # React Context (AuthContext for global auth state)
-    │   ├── pages/            # Page components (Login, Register, Menu, Dashboard)
-    │   ├── App.jsx           # Main App routing configuration
-    │   ├── index.css         # Global Tailwind directives
-    │   └── main.jsx          # React DOM rendering
-    ├── package.json          # Node.js dependencies
-    ├── tailwind.config.js    # Tailwind theme configuration
-    └── vite.config.js        # Vite build configuration
+├── frontend/                 # React.js Frontend Application
+│   ├── src/
+│   │   ├── api/              # Axios client configuration
+│   │   ├── components/       # UI components (Navbar, FoodCard, TableCard, OrderTicket)
+│   │   ├── context/          # React Context (AuthContext, CartContext)
+│   │   ├── pages/            # Page components (CustomerMenu, WaiterDashboard, KitchenKDS, Login, Register)
+│   │   ├── App.jsx           # Main App routing
+│   │   └── main.jsx          # React DOM root
+│   ├── package.json          # Node dependencies
+│   ├── tailwind.config.js    # Tailwind styling tokens
+│   ├── vite.config.js        # Vite config with Docker host & polling watch
+│   └── Dockerfile            # Frontend Docker image
+│
+└── docker-compose.yml        # Full-stack Docker compose orchestration
 ```
-
-## ⚙️ How It's Implemented
-
-### 1. Authentication Flow
-- When a user registers or logs in on the Frontend (`Login.jsx`, `Register.jsx`), an Axios POST request is made to the FastAPI backend (`/api/auth/login`).
-- The backend verifies the password using `bcrypt` and generates a secure JSON Web Token (JWT).
-- The token is saved in `localStorage` on the frontend by `AuthContext`, which automatically attaches it to the `Authorization` header of all future API requests.
-
-### 2. State Management
-- `AuthContext` handles the global user state. If a user reloads the page, it uses the token to fetch the `me` endpoint and re-hydrate the user object.
-- Individual pages (`Menu.jsx`, `Dashboard.jsx`) manage their local state for items and cart using React's `useState` and `useEffect`.
-
-### 3. Database Layer
-- To make local execution seamless, the application uses a custom `JSONDatabase` inside `backend/app/database.py`. 
-- It mocks the asynchronous MongoDB motor collection syntax (e.g., `db.users.find_one()`, `db.orders.insert_one()`), but securely writes data to a local `local_db.json` file. 
-- This means you can run the app immediately without needing to install Docker or MongoDB, and all data is persistently saved!
-
-### 4. UI/UX Design
-- **Tailwind CSS** provides rapid, modern styling with soft rounded corners (`rounded-3xl`) and vibrant colors.
-- **Framer Motion** powers the smooth page transitions and micro-animations (e.g., items sliding in, buttons scaling on click).
-- **Lucide React** provides clean and scalable SVG icons across the interface.
-
-## 🏃‍♂️ Getting Started (Running Locally)
-
-### 1. Start the Backend
-Open a terminal and navigate to the `backend` folder:
-```bash
-cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-*The backend API will be running at `http://localhost:8000`. You can view the automatic interactive API documentation at `http://localhost:8000/docs`.*
-
-### 2. Start the Frontend
-Open a separate terminal and navigate to the `frontend` folder:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-*The frontend React application will be running at `http://localhost:5173`.*
-
-## 📖 Using the App
-
-1. **Sign Up:** Go to `http://localhost:5173/register` and create an account. You can choose your role (Customer, Staff, or Admin).
-2. **Customer View:** If you register as a Customer, you will be redirected to the Menu where you can browse items and add them to your cart.
-3. **Staff/Waiters:** If you register as Staff, you will be taken to the Waiter Dashboard to view KDS orders and manage tables.

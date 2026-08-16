@@ -5,6 +5,7 @@ from app.database import db, str_objectid
 from app.auth.security import get_password_hash, verify_password
 from app.auth.jwt_handler import create_access_token, verify_access_token
 from bson import ObjectId
+from datetime import datetime
 
 router = APIRouter()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/login")
@@ -12,7 +13,7 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/login")
 async def get_current_user(token: str = Depends(oauth2_scheme)):
     payload = verify_access_token(token)
     if not payload:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token")
     email = payload.get("sub")
     user = await db.users.find_one({"email": email})
     if not user:
@@ -21,26 +22,28 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
 
 @router.post("/register", response_model=UserResponse)
 async def register(user: UserCreate):
-    existing_user = await db.users.find_one({"email": user.email})
+    existing_user = await db.users.find_one({"email": user.email.lower()})
     if existing_user:
         raise HTTPException(status_code=400, detail="Email already registered")
     
-    user_dict = user.model_dump()
-    user_dict["hashed_password"] = get_password_hash(user_dict.pop("password"))
-    user_in_db = UserInDB(**user_dict)
+    user_dict = user.model_dump(mode="json")
+    raw_password = user_dict.pop("password")
+    user_dict["email"] = user_dict["email"].lower()
+    user_dict["hashed_password"] = get_password_hash(raw_password)
+    user_dict["created_at"] = datetime.utcnow().isoformat()
     
-    result = await db.users.insert_one(user_in_db.model_dump())
+    result = await db.users.insert_one(user_dict)
     new_user = await db.users.find_one({"_id": result.inserted_id})
     return str_objectid(new_user)
 
 @router.post("/login", response_model=Token)
 async def login(form_data: OAuth2PasswordRequestForm = Depends()):
-    user = await db.users.find_one({"email": form_data.username})
-    if not user or not verify_password(form_data.password, user["hashed_password"]):
+    user = await db.users.find_one({"email": form_data.username.lower()})
+    if not user or not verify_password(form_data.password, user.get("hashed_password", "")):
         raise HTTPException(status_code=400, detail="Incorrect email or password")
     
     access_token = create_access_token(
-        data={"sub": user["email"], "role": user["role"]}
+        data={"sub": user["email"], "role": user["role"], "name": user.get("name", "User")}
     )
     return {"access_token": access_token, "token_type": "bearer"}
 

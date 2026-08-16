@@ -15,7 +15,7 @@ function App() {
         <Router>
           <div className="font-sans text-gray-900 bg-gray-50 min-h-screen">
             <Routes>
-              <Route path="/" element={<Navigate to="/login" replace />} />
+              <Route path="/" element={<Navigate to="/menu" replace />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               
@@ -25,6 +25,9 @@ function App() {
               {/* Staff Routes */}
               <Route path="/waiter" element={<WaiterDashboard />} />
               <Route path="/kitchen" element={<KitchenKDS />} />
+
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/menu" replace />} />
             </Routes>
           </div>
         </Router>
